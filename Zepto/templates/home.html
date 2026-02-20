@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Groceries delivered in 10 minutes ⚡</h1>
+        <p>Fresh fruits, snacks, drinks & daily essentials.</p>
+        <button>Shop Now</button>
+    </div>
+</section>
+
+<section class="products">
+
+    <h2>Popular Items</h2>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+        <div class="card">
+
+            <img src="{{ product.image.url }}">
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+
+            <a href="{% url 'add_to_cart' product.id %}">
+                <button>Add to Cart</button>
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

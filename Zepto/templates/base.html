@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zepto Clone</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- 🔝 NAVBAR -->
+<nav class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" width="45">
+        <span>Zepto</span>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" placeholder="Search for products...">
+    </div>
+
+    <!-- Links -->
+    <div class="nav-links">
+
+        <a href="/app/">Home</a>
+        <a href="/app/orders/">Orders</a>
+        <a href="/app/cart/">Cart</a>
+
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- 🔽 PAGE CONTENT WILL LOAD HERE -->
+{% block content %}
+{% endblock %}
+
+
+</body>
+</html>

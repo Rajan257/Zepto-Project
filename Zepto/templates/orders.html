@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Your Orders</h1>
+
+{% for order in orders %}
+    <p>
+        {{ order.product.name }}
+        x {{ order.quantity }}
+        ₹{{ order.total_price }}
+    </p>
+{% empty %}
+    <p>No orders yet.</p>
+{% endfor %}
+
+{% endblock %}
