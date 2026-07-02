@@ -1,36 +1,128 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Zepto{% endblock %}
 
 {% block content %}
 
-<section class="hero">
-    <div class="hero-text">
-        <h1>Groceries delivered in 10 minutes ⚡</h1>
-        <p>Fresh fruits, snacks, drinks & daily essentials.</p>
-        <button>Shop Now</button>
+<!-- Hero Section -->
+<section class="hero" id="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge" id="hero-badge">
+            Fastest Delivery in Your City
+        </div>
+        <h1>Groceries delivered<br>in 10 minutes</h1>
+        <p>Fresh fruits, snacks, dairy, drinks and daily essentials. Order now and get it at your door.</p>
+        <a href="#products" class="hero-btn" id="hero-shop-btn">
+            Shop Now
+        </a>
+        <div class="hero-delivery-info">
+            <div class="hero-stat">
+                <span class="hero-stat-value">10 min</span>
+                <span class="hero-stat-label">Delivery</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">5000+</span>
+                <span class="hero-stat-label">Products</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">Free</span>
+                <span class="hero-stat-label">Delivery on Rs.499+</span>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="products">
+<!-- Zepto Pass Promo Banner -->
+<div class="promo-banner" id="zepto-pass-banner">
+    <div class="promo-text">
+        <div class="promo-title">Zepto Pass</div>
+        <div class="promo-desc">Free delivery on every order + exclusive member discounts</div>
+    </div>
+    <button class="promo-btn" id="get-pass-btn">Get Pass</button>
+</div>
 
-    <h2>Popular Items</h2>
+<!-- Category Strip -->
+{% if categories %}
+<section class="categories-section" id="categories-section">
+    <h2>Shop by Category</h2>
+    <div class="categories-strip" id="categories-strip">
+        <a href="/app/" class="category-pill {% if not selected_category %}active{% endif %}" id="cat-all">
+            <span class="category-icon">🛒</span>
+            All
+        </a>
+        {% for category in categories %}
+        <a
+            href="/app/category/{{ category.id }}/"
+            class="category-pill {% if selected_category == category.id|stringformat:'s' %}active{% endif %}"
+            id="cat-{{ category.id }}"
+        >
+            <span class="category-icon">{{ category.icon }}</span>
+            {{ category.name }}
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 
-    <div class="product-grid">
+<!-- Products Section -->
+<section class="products-section" id="products">
+    <div class="section-header">
+        <div>
+            <div class="section-title">
+                {% if active_category %}
+                    {{ active_category.name }}
+                {% else %}
+                    Popular Items
+                {% endif %}
+            </div>
+            <div class="section-subtitle">{{ products.count }} items available</div>
+        </div>
+    </div>
 
+    {% if products %}
+    <div class="product-grid" id="product-grid">
         {% for product in products %}
-        <div class="card">
+        <div class="product-card" id="product-{{ product.id }}">
 
-            <img src="{{ product.image.url }}">
-            <h3>{{ product.name }}</h3>
-            <p>₹{{ product.price }}</p>
+            <div class="product-image-wrap">
+                {% if product.discount_percent > 0 %}
+                    <span class="discount-badge" id="badge-{{ product.id }}">{{ product.discount_percent }}% OFF</span>
+                {% endif %}
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/milk.png' %}" alt="{{ product.name }}">
+                {% endif %}
+            </div>
 
-            <a href="{% url 'add_to_cart' product.id %}">
-                <button>Add to Cart</button>
-            </a>
+            <div class="product-info">
+                {% if product.weight %}
+                    <div class="product-weight">{{ product.weight }}</div>
+                {% endif %}
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-price-row">
+                    <span class="product-price">Rs. {{ product.price }}</span>
+                    {% if product.original_price %}
+                        <span class="product-original-price">Rs. {{ product.original_price }}</span>
+                    {% endif %}
+                </div>
+                <a href="{% url 'add_to_cart' product.id %}" id="add-cart-{{ product.id }}">
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </a>
+            </div>
 
         </div>
         {% endfor %}
-
     </div>
+
+    {% else %}
+    <div class="empty-state" id="empty-products">
+        <div class="empty-state-icon">📦</div>
+        <h3>No products found</h3>
+        <p>Try a different category or check back later.</p>
+    </div>
+    {% endif %}
 
 </section>
 

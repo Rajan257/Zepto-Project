@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your Zepto account - Get groceries delivered in 10 minutes.">
+    <title>Register - Zepto</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="auth-page" id="register-page">
+    <div class="auth-card" id="register-card">
+
+        <!-- Logo -->
+        <div class="auth-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Zepto Logo">
+            <div class="brand">zepto</div>
+            <div class="tagline">Groceries delivered in 10 minutes</div>
+        </div>
+
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join Zepto and get fresh groceries at your door</p>
+
+        <form method="POST" id="register-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Choose a username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="id_email">Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="id_email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="id_password1">Password</label>
+                <input
+                    type="password"
+                    name="password1"
+                    id="id_password1"
+                    placeholder="Create a strong password"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2">Confirm Password</label>
+                <input
+                    type="password"
+                    name="password2"
+                    id="id_password2"
+                    placeholder="Confirm your password"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            {% if form.errors %}
+                <div class="messages-list" style="list-style:none;">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li style="background:#fff0f0;color:#cc2233;padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:6px;border:1px solid #ffd0d5;">{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li style="background:#fff0f0;color:#cc2233;padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:6px;border:1px solid #ffd0d5;">{{ error }}</li>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn-primary" id="register-btn">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="/" id="go-login">Sign in</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

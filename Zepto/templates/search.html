@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Search - Zepto{% endblock %}
+
+{% block content %}
+
+<div class="search-header" id="search-header">
+    <h2>
+        {% if query %}
+            Results for "{{ query }}"
+        {% else %}
+            Search Products
+        {% endif %}
+    </h2>
+</div>
+
+<section class="products-section" id="search-results">
+
+    {% if query %}
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    {% if products %}
+                        {{ products.count }} result{{ products.count|pluralize }} found
+                    {% else %}
+                        No results found
+                    {% endif %}
+                </div>
+                <div class="section-subtitle">for "{{ query }}"</div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if products %}
+    <div class="product-grid" id="search-product-grid">
+        {% for product in products %}
+        <div class="product-card" id="search-product-{{ product.id }}">
+
+            <div class="product-image-wrap">
+                {% if product.discount_percent > 0 %}
+                    <span class="discount-badge">{{ product.discount_percent }}% OFF</span>
+                {% endif %}
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/milk.png' %}" alt="{{ product.name }}">
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                {% if product.weight %}
+                    <div class="product-weight">{{ product.weight }}</div>
+                {% endif %}
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-price-row">
+                    <span class="product-price">Rs. {{ product.price }}</span>
+                    {% if product.original_price %}
+                        <span class="product-original-price">Rs. {{ product.original_price }}</span>
+                    {% endif %}
+                </div>
+                <a href="{% url 'add_to_cart' product.id %}">
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% elif query %}
+    <div class="empty-state" id="no-search-results">
+        <div class="empty-state-icon">🔍</div>
+        <h3>No products found</h3>
+        <p>We could not find anything for "{{ query }}". Try a different search term.</p>
+    </div>
+
+    {% else %}
+    <div class="empty-state" id="search-prompt">
+        <div class="empty-state-icon">🔍</div>
+        <h3>What are you looking for?</h3>
+        <p>Use the search bar above to find products.</p>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

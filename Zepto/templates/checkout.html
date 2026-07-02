@@ -1,10 +1,129 @@
-<h1>Checkout</h1>
+{% extends "base.html" %}
+{% load static %}
 
-<form method="POST">
-    {% csrf_token %}
+{% block title %}Checkout - Zepto{% endblock %}
 
-    <textarea name="address"
-        placeholder="Enter delivery address"></textarea>
+{% block content %}
+<div class="page-wrapper" id="checkout-page">
 
-    <button type="submit">Place Order</button>
-</form>
+    <h1 class="page-title">Checkout</h1>
+
+    {% if items %}
+    <form method="POST" id="checkout-form">
+        {% csrf_token %}
+        <div class="checkout-layout">
+
+            <!-- Address Form -->
+            <div class="checkout-card" id="address-section">
+                <h3>
+                    <span class="step-num">1</span>
+                    Delivery Address
+                </h3>
+
+                <div class="form-group">
+                    <label for="checkout-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="checkout-name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        value="{{ user.get_full_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout-phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="checkout-phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout-address">Delivery Address</label>
+                    <textarea
+                        id="checkout-address"
+                        name="address"
+                        placeholder="House/flat number, building name, street, area, city, pincode"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 16px;font-size:13px;color:#166534;font-weight:600;display:flex;align-items:center;gap:8px;" id="delivery-promise">
+                    <span>Estimated delivery in 10 minutes</span>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div>
+                <div class="checkout-card" id="order-summary-section">
+                    <h3>
+                        <span class="step-num">2</span>
+                        Order Summary
+                    </h3>
+
+                    <div class="order-summary-items" id="order-summary-items">
+                        {% for item in items %}
+                        <div class="order-item-row" id="order-row-{{ item.id }}">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="order-item-img">
+                            {% else %}
+                                <img src="{% static 'images/milk.png' %}" alt="{{ item.product.name }}" class="order-item-img">
+                            {% endif %}
+                            <div>
+                                <div class="order-item-name">{{ item.product.name }}</div>
+                                <div class="order-item-qty">Qty: {{ item.quantity }}</div>
+                            </div>
+                            <div class="order-item-price">Rs. {{ item.subtotal }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>Rs. {{ total }}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        {% if delivery_fee == 0 %}
+                            <span class="free-delivery">FREE</span>
+                        {% else %}
+                            <span>Rs. {{ delivery_fee }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total to Pay</span>
+                        <span>Rs. {{ grand_total }}</span>
+                    </div>
+
+                    <button type="submit" class="checkout-btn" id="place-order-btn">
+                        Place Order - Rs. {{ grand_total }}
+                    </button>
+
+                    <div style="text-align:center;margin-top:12px;font-size:12px;color:#8888aa;display:flex;align-items:center;justify-content:center;gap:6px;" id="secure-msg">
+                        <span>Secure checkout. Cash on delivery available.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    {% else %}
+    <div class="empty-cart" id="empty-checkout">
+        <div class="empty-cart-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Please add some items to your cart before checking out.</p>
+        <a href="/app/" class="btn-outline" id="go-shop-btn">Go Shopping</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,17 +1,71 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Orders - Zepto{% endblock %}
 
 {% block content %}
+<div class="page-wrapper" id="orders-page">
 
-<h1>Your Orders</h1>
+    <h1 class="page-title">My Orders</h1>
 
-{% for order in orders %}
-    <p>
-        {{ order.product.name }}
-        x {{ order.quantity }}
-        ₹{{ order.total_price }}
-    </p>
-{% empty %}
-    <p>No orders yet.</p>
-{% endfor %}
+    {% if orders %}
+    <div class="orders-list" id="orders-list">
 
+        {% for order in orders %}
+        <div class="order-card" id="order-card-{{ order.id }}">
+
+            <!-- Order Header -->
+            <div class="order-card-header">
+                <div>
+                    <div class="order-id">Order #{{ order.id }}</div>
+                    <div class="order-date">{{ order.created_at|date:"d M Y, h:i A" }}</div>
+                </div>
+                <span class="order-status-badge status-{{ order.status }}" id="status-{{ order.id }}">
+                    {% if order.status == 'confirmed' %}Confirmed
+                    {% elif order.status == 'packed' %}Packed
+                    {% elif order.status == 'out_for_delivery' %}Out for Delivery
+                    {% elif order.status == 'delivered' %}Delivered
+                    {% else %}Pending{% endif %}
+                </span>
+            </div>
+
+            <!-- Order Body -->
+            <div class="order-card-body">
+
+                {% if order.product.image %}
+                    <img src="{{ order.product.image.url }}" alt="{{ order.product.name }}" class="order-product-img">
+                {% else %}
+                    <img src="{% static 'images/milk.png' %}" alt="{{ order.product.name }}" class="order-product-img">
+                {% endif %}
+
+                <div class="order-product-info">
+                    <div class="order-product-name">{{ order.product.name }}</div>
+                    <div class="order-product-qty">Quantity: {{ order.quantity }}</div>
+                    <div class="order-address">
+                        <span>{{ order.address|truncatechars:60 }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="order-total-label">Total Paid</div>
+                    <div class="order-total">Rs. {{ order.total_price }}</div>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="empty-cart" id="empty-orders">
+        <div class="empty-cart-icon">📦</div>
+        <h3>No orders yet</h3>
+        <p>You haven't placed any orders. Start shopping to see your orders here.</p>
+        <a href="/app/" class="btn-outline" id="start-shopping-btn">Start Shopping</a>
+    </div>
+    {% endif %}
+
+</div>
 {% endblock %}

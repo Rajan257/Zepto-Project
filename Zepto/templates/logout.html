@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logged Out - Zepto</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="logout-page" id="logout-page">
+    <div class="logout-card" id="logout-card">
+        <div class="logout-icon">👋</div>
+        <h2>You have been logged out</h2>
+        <p>Thank you for shopping with Zepto. See you again soon!</p>
+        <a href="/" class="btn-primary" id="login-again-btn" style="display:inline-block;text-decoration:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:700;">
+            Sign In Again
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
